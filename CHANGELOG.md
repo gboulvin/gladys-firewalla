@@ -13,5 +13,16 @@ the notes of the version's GitHub Release.
 ### Added
 
 - First version of the Firewalla integration, created from the Gladys JavaScript template.
+- Firewalla MSP API client (cloud access: Firewalla boxes expose no public local API), with a token only ever sent to a `firewalla.net` host.
+- Devices: Firewalla box (online, active alarms), network device (online) and firewall rule (switch: active / paused).
+- Scene triggers: alarm raised, box offline, new device on the network.
+- Scene actions: pause a rule, resume a rule, refresh the data.
+- Dashboard widget `firewalla_status` and a "Test the connection" button.
+- Manifest texts, messages and documentation in English, French, German and Spanish.
+- Cover image for the integration.
+
+### Removed
+
+- The template demo code (weather station, light, plug, camera, motion sensor, demo widget).
 
 [Unreleased]: https://github.com/gboulvin/gladys-firewalla/commits/main

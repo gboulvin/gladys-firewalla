@@ -3,177 +3,441 @@
   "type": "device",
   "name": "Firewalla",
   "description": {
-    "en": "Pare-feu Firewalla",
-    "fr": "Intégration Firewalla pour Gladys Assistant.",
-    "de": "Firewalla-Integration für Gladys Assistant.",
-    "es": "Integración de Firewalla para Gladys Assistant."
+    "en": "Firewalla firewall: boxes, devices, alarms and rules",
+    "fr": "Pare-feu Firewalla : box, appareils, alarmes et règles",
+    "de": "Firewalla-Firewall: Boxen, Geräte, Alarme und Regeln",
+    "es": "Cortafuegos Firewalla: cajas, dispositivos, alarmas y reglas"
   },
   "version": "1.0.0",
   "docker_image": "ghcr.io/gboulvin/gladys-firewalla:1.0.0",
   "gladys_version": ">=5.1.0",
   "cover_image": "https://raw.githubusercontent.com/gboulvin/gladys-firewalla/main/cover.png",
   "categories": ["network", "security"],
-  "transports": ["local", "cloud"],
+  "transports": ["cloud"],
   "config_schema": [
     {
       "key": "intro",
       "type": "section",
-      "label": { "en": "Getting started", "fr": "Pour commencer" },
+      "label": {
+        "en": "Getting started",
+        "fr": "Pour commencer",
+        "de": "Erste Schritte",
+        "es": "Primeros pasos"
+      },
       "description": {
-        "en": "The demo weather station reads real data from the free Open-Meteo API: pick the coordinates to observe. No account, no API key.",
-        "fr": "La station météo de démonstration lit de vraies données via l'API gratuite Open-Meteo : choisissez les coordonnées à observer. Pas de compte, pas de clé d'API."
+        "en": "Create a personal access token in your Firewalla MSP account (Account Settings), then enter it with your MSP domain. Firewalla boxes have no public local API: data comes from the MSP API.",
+        "fr": "Créez un jeton d’accès personnel dans votre compte Firewalla MSP (Paramètres du compte), puis saisissez-le avec votre domaine MSP. Les box Firewalla n’ont pas d’API locale publique : les données viennent de l’API MSP.",
+        "de": "Erstellen Sie in Ihrem Firewalla-MSP-Konto (Kontoeinstellungen) ein persönliches Zugriffstoken und geben Sie es mit Ihrer MSP-Domain ein. Firewalla-Boxen haben keine öffentliche lokale API: Die Daten stammen von der MSP-API.",
+        "es": "Cree un token de acceso personal en su cuenta Firewalla MSP (Ajustes de la cuenta) e introdúzcalo con su dominio MSP. Las cajas Firewalla no tienen API local pública: los datos vienen de la API MSP."
       },
       "links": [
         {
-          "url": "https://open-meteo.com/en/docs",
-          "label": { "en": "Open-Meteo documentation", "fr": "Documentation Open-Meteo" }
+          "url": "https://docs.firewalla.net/api-reference/",
+          "label": {
+            "en": "Firewalla MSP API documentation",
+            "fr": "Documentation de l’API Firewalla MSP",
+            "de": "Dokumentation der Firewalla-MSP-API",
+            "es": "Documentación de la API Firewalla MSP"
+          }
         }
       ]
     },
     {
-      "key": "latitude",
-      "type": "number",
-      "label": { "en": "Latitude", "fr": "Latitude" },
-      "description": {
-        "en": "Latitude used for the demo weather sensor.",
-        "fr": "Latitude utilisée par le capteur météo de démonstration."
-      },
-      "placeholder": { "en": "e.g. 48.8566", "fr": "ex. 48.8566" },
+      "key": "msp_domain",
+      "type": "string",
       "required": true,
-      "default": 48.8566,
-      "min": -90,
-      "max": 90
+      "label": {
+        "en": "MSP domain",
+        "fr": "Domaine MSP",
+        "de": "MSP-Domain",
+        "es": "Dominio MSP"
+      },
+      "description": {
+        "en": "Your MSP domain, e.g. mycompany.firewalla.net.",
+        "fr": "Votre domaine MSP, par ex. masociete.firewalla.net.",
+        "de": "Ihre MSP-Domain, z. B. meinefirma.firewalla.net.",
+        "es": "Su dominio MSP, p. ej. miempresa.firewalla.net."
+      },
+      "placeholder": {
+        "en": "e.g. mycompany.firewalla.net",
+        "fr": "ex. masociete.firewalla.net",
+        "de": "z. B. meinefirma.firewalla.net",
+        "es": "p. ej. miempresa.firewalla.net"
+      }
     },
     {
-      "key": "longitude",
-      "type": "number",
-      "label": { "en": "Longitude", "fr": "Longitude" },
-      "description": {
-        "en": "Longitude used for the demo weather sensor.",
-        "fr": "Longitude utilisée par le capteur météo de démonstration."
-      },
-      "placeholder": { "en": "e.g. 2.3522", "fr": "ex. 2.3522" },
+      "key": "access_token",
+      "type": "secret",
       "required": true,
-      "default": 2.3522,
-      "min": -180,
-      "max": 180
-    },
-    {
-      "key": "unit",
-      "type": "select",
-      "label": { "en": "Temperature unit", "fr": "Unité de température" },
-      "required": false,
-      "default": "celsius",
-      "options": [
-        { "value": "celsius", "label": { "en": "Celsius", "fr": "Celsius" } },
-        { "value": "fahrenheit", "label": { "en": "Fahrenheit", "fr": "Fahrenheit" } }
-      ]
+      "label": {
+        "en": "Access token",
+        "fr": "Jeton d’accès",
+        "de": "Zugriffstoken",
+        "es": "Token de acceso"
+      },
+      "description": {
+        "en": "Personal access token of the MSP API.",
+        "fr": "Jeton d’accès personnel de l’API MSP.",
+        "de": "Persönliches Zugriffstoken der MSP-API.",
+        "es": "Token de acceso personal de la API MSP."
+      }
     },
     {
       "key": "poll_frequency",
       "type": "number",
-      "label": { "en": "Refresh interval (s)", "fr": "Intervalle de rafraîchissement (s)" },
-      "description": {
-        "en": "How often sensors are polled, in seconds (one minute minimum).",
-        "fr": "Fréquence d'interrogation des capteurs, en secondes (une minute minimum)."
-      },
       "required": false,
       "default": 300,
       "min": 60,
-      "max": 3600
+      "max": 3600,
+      "label": {
+        "en": "Refresh interval (s)",
+        "fr": "Intervalle de rafraîchissement (s)",
+        "de": "Aktualisierungsintervall (s)",
+        "es": "Intervalo de actualización (s)"
+      },
+      "description": {
+        "en": "How often Firewalla is queried, in seconds (one minute minimum).",
+        "fr": "Fréquence d’interrogation de Firewalla, en secondes (une minute minimum).",
+        "de": "Wie oft Firewalla abgefragt wird, in Sekunden (mindestens eine Minute).",
+        "es": "Frecuencia de consulta de Firewalla, en segundos (mínimo un minuto)."
+      }
     }
   ],
   "actions": [
     {
-      "key": "test_weather",
-      "label": { "en": "Test the weather provider", "fr": "Tester le fournisseur météo" },
+      "key": "test_connection",
+      "label": {
+        "en": "Test the connection",
+        "fr": "Tester la connexion",
+        "de": "Verbindung testen",
+        "es": "Probar la conexión"
+      },
       "timeout_seconds": 30
-    },
-    {
-      "key": "identify",
-      "label": { "en": "Identify a device", "fr": "Identifier un appareil" },
-      "fields": [
-        {
-          "key": "device",
-          "type": "select",
-          "source": "devices",
-          "label": { "en": "Device", "fr": "Appareil" },
-          "required": true
-        }
-      ]
     }
   ],
   "scene_triggers": [
     {
-      "key": "motion_detected",
-      "label": { "en": "Motion detected", "fr": "Mouvement détecté" },
+      "key": "alarm_raised",
+      "label": {
+        "en": "Alarm raised",
+        "fr": "Alarme déclenchée",
+        "de": "Alarm ausgelöst",
+        "es": "Alarma activada"
+      },
       "description": {
-        "en": "A demo motion sensor saw a person or an animal move.",
-        "fr": "Un détecteur de démonstration a vu bouger une personne ou un animal."
+        "en": "Firewalla raised a new alarm (intrusion, abnormal upload, new device...).",
+        "fr": "Firewalla a déclenché une nouvelle alarme (intrusion, envoi anormal, nouvel appareil...).",
+        "de": "Firewalla hat einen neuen Alarm ausgelöst (Eindringen, ungewöhnlicher Upload, neues Gerät ...).",
+        "es": "Firewalla activó una nueva alarma (intrusión, subida anormal, dispositivo nuevo...)."
       },
       "fields": [
         {
           "key": "device",
           "type": "select",
           "source": "devices",
-          "label": { "en": "Sensor", "fr": "Détecteur" }
-        },
-        {
-          "key": "target",
-          "type": "multi_select",
-          "label": { "en": "What moved", "fr": "Ce qui a bougé" },
-          "options": [
-            { "value": "person", "label": { "en": "Person", "fr": "Personne" } },
-            { "value": "animal", "label": { "en": "Animal", "fr": "Animal" } }
-          ]
+          "label": {
+            "en": "Box",
+            "fr": "Box",
+            "de": "Box",
+            "es": "Caja"
+          }
         }
       ],
       "variables": [
         {
-          "key": "target",
+          "key": "box_name",
           "type": "string",
-          "label": { "en": "What moved", "fr": "Ce qui a bougé" }
+          "label": {
+            "en": "Box name",
+            "fr": "Nom de la box",
+            "de": "Name der Box",
+            "es": "Nombre de la caja"
+          }
+        },
+        {
+          "key": "type",
+          "type": "string",
+          "label": {
+            "en": "Alarm type",
+            "fr": "Type d’alarme",
+            "de": "Alarmtyp",
+            "es": "Tipo de alarma"
+          }
+        },
+        {
+          "key": "message",
+          "type": "string",
+          "label": {
+            "en": "Message",
+            "fr": "Message",
+            "de": "Nachricht",
+            "es": "Mensaje"
+          }
+        },
+        {
+          "key": "alarm_id",
+          "type": "string",
+          "label": {
+            "en": "Alarm identifier",
+            "fr": "Identifiant de l’alarme",
+            "de": "Alarm-ID",
+            "es": "Identificador de la alarma"
+          }
+        }
+      ]
+    },
+    {
+      "key": "box_offline",
+      "label": {
+        "en": "Box offline",
+        "fr": "Box hors ligne",
+        "de": "Box offline",
+        "es": "Caja sin conexión"
+      },
+      "description": {
+        "en": "A Firewalla box went offline.",
+        "fr": "Une box Firewalla est passée hors ligne.",
+        "de": "Eine Firewalla-Box ist offline gegangen.",
+        "es": "Una caja Firewalla se ha desconectado."
+      },
+      "fields": [
+        {
+          "key": "device",
+          "type": "select",
+          "source": "devices",
+          "label": {
+            "en": "Box",
+            "fr": "Box",
+            "de": "Box",
+            "es": "Caja"
+          }
+        }
+      ],
+      "variables": [
+        {
+          "key": "box_name",
+          "type": "string",
+          "label": {
+            "en": "Box name",
+            "fr": "Nom de la box",
+            "de": "Name der Box",
+            "es": "Nombre de la caja"
+          }
+        }
+      ]
+    },
+    {
+      "key": "new_device",
+      "label": {
+        "en": "New device on the network",
+        "fr": "Nouvel appareil sur le réseau",
+        "de": "Neues Gerät im Netzwerk",
+        "es": "Dispositivo nuevo en la red"
+      },
+      "description": {
+        "en": "A box discovered a device it did not know.",
+        "fr": "Une box a découvert un appareil inconnu.",
+        "de": "Eine Box hat ein unbekanntes Gerät entdeckt.",
+        "es": "Una caja descubrió un dispositivo desconocido."
+      },
+      "fields": [
+        {
+          "key": "device",
+          "type": "select",
+          "source": "devices",
+          "label": {
+            "en": "Box",
+            "fr": "Box",
+            "de": "Box",
+            "es": "Caja"
+          }
+        }
+      ],
+      "variables": [
+        {
+          "key": "box_name",
+          "type": "string",
+          "label": {
+            "en": "Box name",
+            "fr": "Nom de la box",
+            "de": "Name der Box",
+            "es": "Nombre de la caja"
+          }
+        },
+        {
+          "key": "name",
+          "type": "string",
+          "label": {
+            "en": "Device name",
+            "fr": "Nom de l’appareil",
+            "de": "Gerätename",
+            "es": "Nombre del dispositivo"
+          }
+        },
+        {
+          "key": "ip",
+          "type": "string",
+          "label": {
+            "en": "IP address",
+            "fr": "Adresse IP",
+            "de": "IP-Adresse",
+            "es": "Dirección IP"
+          }
+        },
+        {
+          "key": "mac",
+          "type": "string",
+          "label": {
+            "en": "MAC address",
+            "fr": "Adresse MAC",
+            "de": "MAC-Adresse",
+            "es": "Dirección MAC"
+          }
         }
       ]
     }
   ],
   "scene_actions": [
     {
-      "key": "identify_device",
-      "label": { "en": "Identify a device", "fr": "Identifier un appareil" },
-      "description": {
-        "en": "Make a device signal itself (the demo light blinks).",
-        "fr": "Fait se signaler un appareil (la lampe de démonstration clignote)."
+      "key": "pause_rule",
+      "label": {
+        "en": "Pause a firewall rule",
+        "fr": "Mettre une règle en pause",
+        "de": "Firewall-Regel pausieren",
+        "es": "Pausar una regla"
       },
-      "timeout_seconds": 15,
+      "description": {
+        "en": "Pause a Firewalla rule (the traffic it blocked flows again).",
+        "fr": "Met en pause une règle Firewalla (le trafic bloqué repasse).",
+        "de": "Pausiert eine Firewalla-Regel (der blockierte Verkehr fließt wieder).",
+        "es": "Pausa una regla de Firewalla (el tráfico bloqueado vuelve a pasar)."
+      },
+      "timeout_seconds": 30,
       "fields": [
         {
-          "key": "device",
+          "key": "rule",
           "type": "select",
           "source": "devices",
-          "label": { "en": "Device", "fr": "Appareil" },
-          "required": true
+          "required": true,
+          "label": {
+            "en": "Rule",
+            "fr": "Règle",
+            "de": "Regel",
+            "es": "Regla"
+          }
         }
       ],
       "outputs": [
         {
-          "key": "signalled",
+          "key": "paused",
           "type": "boolean",
-          "label": { "en": "Device signalled", "fr": "Appareil signalé" }
+          "label": {
+            "en": "Rule paused",
+            "fr": "Règle en pause",
+            "de": "Regel pausiert",
+            "es": "Regla pausada"
+          }
+        }
+      ]
+    },
+    {
+      "key": "resume_rule",
+      "label": {
+        "en": "Resume a firewall rule",
+        "fr": "Réactiver une règle",
+        "de": "Firewall-Regel fortsetzen",
+        "es": "Reactivar una regla"
+      },
+      "description": {
+        "en": "Resume a paused Firewalla rule.",
+        "fr": "Réactive une règle Firewalla en pause.",
+        "de": "Setzt eine pausierte Firewalla-Regel fort.",
+        "es": "Reactiva una regla de Firewalla en pausa."
+      },
+      "timeout_seconds": 30,
+      "fields": [
+        {
+          "key": "rule",
+          "type": "select",
+          "source": "devices",
+          "required": true,
+          "label": {
+            "en": "Rule",
+            "fr": "Règle",
+            "de": "Regel",
+            "es": "Regla"
+          }
+        }
+      ],
+      "outputs": [
+        {
+          "key": "resumed",
+          "type": "boolean",
+          "label": {
+            "en": "Rule resumed",
+            "fr": "Règle réactivée",
+            "de": "Regel fortgesetzt",
+            "es": "Regla reactivada"
+          }
+        }
+      ]
+    },
+    {
+      "key": "refresh_data",
+      "label": {
+        "en": "Refresh Firewalla data",
+        "fr": "Rafraîchir les données Firewalla",
+        "de": "Firewalla-Daten aktualisieren",
+        "es": "Actualizar los datos de Firewalla"
+      },
+      "description": {
+        "en": "Read boxes, devices, alarms and rules now.",
+        "fr": "Lit tout de suite les box, appareils, alarmes et règles.",
+        "de": "Liest Boxen, Geräte, Alarme und Regeln sofort ein.",
+        "es": "Lee ahora cajas, dispositivos, alarmas y reglas."
+      },
+      "timeout_seconds": 30,
+      "outputs": [
+        {
+          "key": "active_alarms",
+          "type": "number",
+          "label": {
+            "en": "Active alarms",
+            "fr": "Alarmes actives",
+            "de": "Aktive Alarme",
+            "es": "Alarmas activas"
+          }
+        },
+        {
+          "key": "online_boxes",
+          "type": "number",
+          "label": {
+            "en": "Boxes online",
+            "fr": "Boxes en ligne",
+            "de": "Boxen online",
+            "es": "Cajas en línea"
+          }
         }
       ]
     }
   ],
   "widgets": [
     {
-      "key": "demo_status",
-      "label": { "en": "Demo status", "fr": "État de la démo" },
-      "description": {
-        "en": "Live temperature and plug power, plug connection and observed location.",
-        "fr": "Température et puissance en direct, connexion de la prise, position observée."
+      "key": "firewalla_status",
+      "label": {
+        "en": "Firewalla status",
+        "fr": "État de Firewalla",
+        "de": "Firewalla-Status",
+        "es": "Estado de Firewalla"
       },
-      "icon": "activity",
-      "action_timeout_seconds": 15
+      "description": {
+        "en": "Boxes online, active alarms, devices and paused rules.",
+        "fr": "Boxes en ligne, alarmes actives, appareils et règles en pause.",
+        "de": "Boxen online, aktive Alarme, Geräte und pausierte Regeln.",
+        "es": "Cajas en línea, alarmas activas, dispositivos y reglas en pausa."
+      },
+      "icon": "shield",
+      "action_timeout_seconds": 30
     }
   ]
 }

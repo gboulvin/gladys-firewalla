@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 534" width="800" height="534">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#1b1f2a"/>
+      <stop offset="1" stop-color="#0b0d13"/>
+    </linearGradient>
+    <linearGradient id="flame" x1="0" y1="1" x2="0" y2="0">
+      <stop offset="0" stop-color="#e8590c"/>
+      <stop offset="1" stop-color="#ffa94d"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="534" fill="url(#bg)"/>
+  <!-- shield -->
+  <path d="M400 70 L520 112 V232 C520 306 470 352 400 384 C330 352 280 306 280 232 V112 Z" fill="#262b38" stroke="#ff7a1a" stroke-width="10" stroke-linejoin="round"/>
+  <!-- flame -->
+  <path d="M400 130 C420 176 454 190 454 244 C454 282 430 308 400 308 C370 308 346 282 346 244 C346 214 364 202 372 176 C384 190 388 204 392 214 C398 190 396 158 400 130 Z" fill="url(#flame)"/>
+  <path d="M400 218 C412 238 428 248 428 270 C428 288 416 300 400 300 C384 300 372 288 372 270 C372 252 390 244 400 218 Z" fill="#fff3bf"/>
+  <!-- network nodes -->
+  <g stroke="#ff7a1a" stroke-width="4" opacity="0.8">
+    <line x1="280" y1="200" x2="180" y2="160"/>
+    <line x1="520" y1="200" x2="620" y2="160"/>
+    <line x1="290" y1="290" x2="190" y2="330"/>
+    <line x1="510" y1="290" x2="610" y2="330"/>
+  </g>
+  <g fill="#ffa94d">
+    <circle cx="170" cy="156" r="14"/>
+    <circle cx="630" cy="156" r="14"/>
+    <circle cx="180" cy="334" r="14"/>
+    <circle cx="620" cy="334" r="14"/>
+  </g>
+  <text x="400" y="458" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="68" font-weight="700" fill="#ffffff">Firewalla</text>
+  <text x="400" y="500" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="24" fill="#ffa94d">Gladys Assistant</text>
+</svg>
