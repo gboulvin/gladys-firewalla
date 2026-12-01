@@ -1,6 +1,6 @@
 # Firewalla
 
-Pare-feu Firewalla
+Firewalla firewall for Gladys Assistant: boxes, network devices, alarms and rules.
 
 ## Installation
 
@@ -10,11 +10,26 @@ Pare-feu Firewalla
 
 ## Configuration
 
-Open the **Configuration** tab of the integration and fill in the requested fields. Each field is explained on the screen. Save: the integration connects and shows its status.
+Firewalla boxes have no public local API: the integration reads them through the **Firewalla MSP API** (cloud access, transport `cloud`).
+
+1. In your Firewalla MSP account, create a personal access token (Account Settings).
+2. In the **Configuration** tab, enter your **MSP domain** (`name.firewalla.net`) and the **access token**. The token is only sent to a `firewalla.net` host.
+3. Optionally change the **refresh interval** (60 to 3600 s, 300 by default).
+4. Click **Test the connection**, then save.
 
 ## Usage
 
-The devices found by the integration show up in Gladys. You can add them to your dashboards and use them in your scenes.
+In the discovery tab, add the devices you want:
+
+- **Firewalla box**: online status and number of active alarms.
+- **Network device**: connected or not.
+- **Firewall rule**: a switch, on = active, off = paused.
+
+## Scenes and dashboards
+
+- **Triggers**: _Alarm raised_, _Box offline_, _New device on the network_ (filter by box; variables such as message, device name, IP).
+- **Actions**: _Pause a firewall rule_, _Resume a firewall rule_, _Refresh Firewalla data_ (outputs: active alarms, boxes online).
+- **Widget** _Firewalla status_: boxes online, active alarms, devices online, paused rules, and a refresh button.
 
 ## Help
 
