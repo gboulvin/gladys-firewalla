@@ -10,6 +10,8 @@ the notes of the version's GitHub Release.
 
 ## [Unreleased]
 
+## [1.1.1] - 2026-12-01
+
 ## [1.1.0] - 2026-12-01
 
 ### Added
@@ -27,5 +29,6 @@ the notes of the version's GitHub Release.
 
 - The template demo code (weather station, light, plug, camera, motion sensor, demo widget).
 
-[Unreleased]: https://github.com/gboulvin/gladys-firewalla/compare/v1.1.0...HEAD
+[Unreleased]: https://github.com/gboulvin/gladys-firewalla/compare/v1.1.1...HEAD
+[1.1.1]: https://github.com/gboulvin/gladys-firewalla/compare/v1.1.0...v1.1.1
 [1.1.0]: https://github.com/gboulvin/gladys-firewalla/releases/tag/v1.1.0
